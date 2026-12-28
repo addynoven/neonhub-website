@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import type { AppRelease } from '../data/release.data'
 import { DateTime } from 'luxon'
-import { computed, onMounted, ref, toRefs } from 'vue'
-import { data as release } from '../data/release.data'
+import { computed, onMounted, ref } from 'vue'
+import { useLatestRelease } from '../composables/useLatestRelease'
 
-const props = defineProps<{ type: keyof AppRelease }>()
-const { type } = toRefs(props)
+const release = useLatestRelease()
 const locale = ref('en-GB')
 
 const releaseDate = computed(() => {
-  const iso = release[type.value].published_at ?? undefined
+  const iso = release.value.published_at ?? undefined
   const date = DateTime.fromISO(iso ?? '', { zone: 'utc' }).setLocale(locale.value)
   return {
     exact: date.isValid ? date.toLocaleString(DateTime.DATETIME_FULL) : undefined,

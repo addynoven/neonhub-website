@@ -1,21 +1,24 @@
 <script setup lang="ts">
 import { IconDownload } from '@iconify-prerendered/vue-mdi'
-import { data as stableRelease } from '../data/latestStableRelease.data'
+import { withBase } from 'vitepress'
+import { useLatestRelease } from '../composables/useLatestRelease'
 import LocalizedDate from './LocalizedDate.vue'
+
+const release = useLatestRelease()
 </script>
 
 <template>
   <aside class="latest-stable-release" aria-label="Latest stable release">
     <div class="latest-release-summary">
       <span class="release-kicker">Latest stable release</span>
-      <strong>{{ stableRelease.name }}</strong>
-      <span v-if="stableRelease.publishedAt" class="release-date">
-        Released <LocalizedDate :value="stableRelease.publishedAt" />
+      <strong>{{ release.name ?? release.tag_name }}</strong>
+      <span v-if="release.published_at" class="release-date">
+        Released <LocalizedDate :value="release.published_at" />
       </span>
     </div>
 
     <div class="latest-release-actions">
-      <a class="download-link" href="/download/" aria-label="Download latest stable release">
+      <a class="download-link" :href="withBase('/download/')" aria-label="Download latest stable release">
         <IconDownload aria-hidden="true" />
         <span class="download-label">Download</span>
       </a>
@@ -69,7 +72,7 @@ import LocalizedDate from './LocalizedDate.vue'
   min-height: 2.3rem
   padding: 0 0.85rem
   border-radius: 8px
-  background: var(--vp-c-brand-darker)
+  background: var(--vp-button-brand-bg)
   color: var(--vp-button-brand-text)
   font-size: 0.84rem
   font-weight: 600
@@ -77,7 +80,7 @@ import LocalizedDate from './LocalizedDate.vue'
   transition: background-color 0.2s, transform 0.2s
 
   &:hover {
-    background: var(--vp-c-brand-dark)
+    background: var(--vp-button-brand-hover-bg)
     color: var(--vp-button-brand-text)
     transform: translateY(-1px)
   }

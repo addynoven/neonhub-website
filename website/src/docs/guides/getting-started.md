@@ -1,88 +1,82 @@
 ---
 title: Getting started
 titleTemplate: Guides
-description: Essential information to help you get set up with Mihon.
+description: Essential information to help you get set up with Neon Hub.
 ---
-
-<script setup lang="ts">
-import { data as release } from "@theme/data/release.data"
-</script>
 
 # Getting started
 
-Essential information to help you get set up with Mihon.
+Essential information to help you get set up with Neon Hub.
 
 ## Installation guide
 
-### Downloading Mihon
+### Downloading Neon Hub
 
-1. Visit our [download](/download/) page to get the latest version of **Mihon**.
+1. Visit our [download](/download/) page to get the latest version of **Neon Hub**.
 2. After the download is complete, open the `.apk` file.
-3. Proceed with the installation process.
+3. Proceed with the installation process. Android may ask you to allow installs from your browser.
 
-### Adding sources
+Neon Hub needs Android 8.0 or newer.
 
-Once **Mihon** is installed on your device, you can bring your own content to read from various sources:
+### First run
+
+The app walks you through a few steps:
+
+1. Choose what you want to use: **Manga**, **Novels**, **Anime and movies**. Only what you pick is shown, and you can change it later.
+1. Pick a theme.
+1. Select a [storage folder](/docs/faq/storage) for downloads, backups and your own files.
+1. Grant the permissions you want.
+1. Let the app set up suggested sources, or choose to add your own.
+
+### Sources
+
+Neon Hub comes with no content of its own.
+Content comes from your own files, or from extensions and plugins made by other people.
+You can change or remove them at any time under <nav to="main_browse">.
 
 :::: tabs
-== Local source
-Read content stored locally on your device.
-
-See the [Local source guide](/docs/guides/local-source/) for instructions.
-== External repositories
-External repositories add additional sources to **Mihon**:
-* You can add external repositories by going to <nav to="browse"> and tapping **Extension repos**.
-* From there, you can input third-party repository links ending with `index.min.json`.
+== Your own files
+Read and watch content stored on your device.
+See the [Local source guide](/docs/guides/local-source/).
+== Extensions
+Manga and anime extensions are listed under <nav to="extensions">.
+Use the switch there to move between **Watch**, **Read** and **Novels**.
 
 ::: danger Caution
-Mihon will not provide resources for any unofficial repositories. Beware that any third-party repositories or extensions will have full access to the app and may contain malware.
-:::
-
-Once you've added a repository, go to <nav to="extensions"> and refresh the extensions list.
-
-You can now tap the download button next to extensions to install them.
-
-> You may need to [enable third-party installations](/docs/faq/browse/extensions#enabling-third-party-installations).
-
-== Manual extensions
-Extensions can be manually installed through `.apk` files.
-
-::: danger Caution
-Mihon will not provide resources for any unofficial extensions. Beware that any third-party repositories or extensions will have full access to the app and may contain malware.
+Third-party repositories and extensions have access to the app and may contain malware. Only add ones you trust.
 :::
 ::::
 
 ### Adding series to your library
 
-After installing the desired extension, you'll find it in the **Sources** tab.
+1. Open <nav to="sources">.
+1. Use the switch to pick **Watch** (anime), **Read** (manga) or **Novels**.
+1. Select a source, then browse or search.
+1. Tap a title to see its details.
+1. Tap **Add to library**.
 
-Here's how you can add series to your library:
+## Reading manga and novels
 
-1. Select the source you'd like to browse.
-1. You can use the **Popular**/**Latest** listings to browse, or you can search for the series name.
-1. Once you've found the series that you want to add, tap on it for more details.
-1. Press the "**Add to library**" button, and the series will be added to your Library, ready to be read!
+Open a chapter to start reading.
+The manga reader has several reading modes, see [Reader settings](/docs/guides/reader-settings).
+Novels open in a text reader, which can also read aloud using your device's text-to-speech.
 
-## Additional setup
+## Watching anime
 
-### Series search options
+Open an episode to start the player.
+You can change its gestures, subtitles and audio under **Settings** -> **Player**, and add your own [player buttons](/docs/guides/player-settings/custom-buttons).
 
-If you want to search for series across all your sources, you can use the Global Search feature.
+## Coming from Neon Manga?
 
-Follow these steps:
+Neon Hub has a new app ID, so it installs next to the old app and does not update it.
 
-1. Go to the "**Browse**" section.
-1. Ensure you're on the "**Sources**" tab located at the top-right corner.
-1. Use the Search icon in the toolbar to find series from all available sources.
+1. In the old app, go to **Settings** -> **Data and storage** -> **Create backup** and save the file.
+1. Install Neon Hub.
+1. In Neon Hub, restore that backup under <nav to="data-and-storage">.
+1. Once everything is there, uninstall the old app.
 
-### Trouble finding a specific series?
+## Trouble finding a specific series?
 
-If you encounter difficulties while searching for a specific series, consider the following points:
-
-* Double-check your spelling and try again, as some sources might use **Japanese romanized** titles instead of **English** ones.
-  > Example: **Boku no Hero Academia** instead of **My Hero Academia**.
-
-* Some sources may use different spellings or wordings for titles.
-  > Example: **Bungo Stray Dogs** instead of **Bungou Stray Dogs**
-
-  > Example: **3-gatsu no Lion** instead of **Sangatsu no Lion**.
+* Double-check your spelling. Some sources use **romanized Japanese** titles instead of English ones.
+* Some sources spell titles differently.
+* Use **Global search** to search across your sources.

@@ -1,25 +1,14 @@
 ---
 title: Advanced editing
 titleTemplate: Local source - Guides
-description: Advanced local series metadata editing for enhanced library organization.
+description: Add details to local manga and anime.
 ---
 
 # Advanced editing
-Advanced local series metadata editing for enhanced library organization.
 
-## Editing local series details
+You can add details such as author, artist, description and genre to local manga and anime.
 
-It is possible to add details to local series.
-Like series from other sources, you add information about the series such as the `author`, `artist`, `description`, and `genre` tags.
-
-To import details along with your local series, you have to create a JSON file.
-It can be named anything but it must be placed within the **Series** folder.
-A standard file name is `details.json`.
-This file will contain the extended details about the series in the `JSON` format.
-You can see the example below on how to build the file.
-Once the file is there, the app should load the data when you first open the series or you can pull down to refresh the details.
-
-You can copy the following example and edit the details as needed:
+Put a file named `details.json` in the series folder:
 
 ```json
 {
@@ -27,22 +16,15 @@ You can copy the following example and edit the details as needed:
   "author": "Example Author",
   "artist": "Example Artist",
   "description": "Example Description",
-  "genre": ["genre 1", "genre 2", "etc"],
-  "status": "0",
-  "_status values": ["0 = Unknown", "1 = Ongoing", "2 = Completed", "3 = Licensed", "4 = Publishing finished", "5 = Cancelled", "6 = On hiatus"]
+  "genre": ["genre 1", "genre 2"],
+  "status": 0
 }
 ```
-::: tip
-If you don't want to create the `details.json` file manually, you can use the android app [Koguma-Metadata](https://github.com/ghostbear/koguma-metadata/releases/latest), or [this website](https://local.mihon.tools).
-:::
 
-## Using a custom cover image
+Status values: 0 = unknown, 1 = ongoing, 2 = completed, 3 = licensed, 4 = publishing finished, 5 = cancelled, 6 = on hiatus.
 
-It is also possible to use a custom image as a cover for each local series.
+For manga, the app converts `details.json` into a `ComicInfo.xml` file the first time it reads it, and `ComicInfo.xml` files are read directly.
 
-To do this, you only need to place the image file, that needs to be named `cover.jpg`, in the root of the series folder.
-The app will then use your custom image in the local source listing.
+## Custom cover
 
-<style scoped>
-  @import "../../../.vitepress/theme/styles/tree.styl"
-</style>
+Put an image named `cover.jpg` in the series folder.

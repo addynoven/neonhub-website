@@ -7,13 +7,14 @@ import { Octokit } from '@octokit/rest'
 
 const cacheFile = resolve(dirname(fileURLToPath(import.meta.url)), '../../../.cache/github-releases.json')
 const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN })
+const owner = 'addynoven'
+const repo = 'NeonHub'
 
 export type Release = GetResponseDataTypeFromEndpointMethod<typeof octokit.repos.getLatestRelease>
 
 export interface ReleaseData {
   stable: Release[]
   stableLatest: Release
-  betaLatest: Release
 }
 
 interface CachedReleaseData extends ReleaseData {
@@ -60,31 +61,25 @@ async function loadReleaseData(): Promise<ReleaseData> {
 }
 
 async function fetchReleaseData(): Promise<ReleaseData> {
-  const [stable, stableLatest, betaLatest] = await Promise.all([
-    octokit.paginate(octokit.repos.listReleases, {
-      owner: 'mihonapp',
-      repo: 'mihon',
-      per_page: 100,
-    }),
-    octokit.repos.getLatestRelease({ owner: 'mihonapp', repo: 'mihon' }),
-    octokit.repos.getLatestRelease({ owner: 'mihonapp', repo: 'mihon-preview' }),
+  const [releases, stableLatest] = await Promise.all([
+    octokit.paginate(octokit.repos.listReleases, { owner, repo, per_page: 100 }),
+    octokit.repos.getLatestRelease({ owner, repo }),
   ])
 
   return {
-    stable,
+    // Releases from before the app was called Neon Hub are not listed.
+    stable: releases.filter(release => !release.draft && !release.prerelease && release.name?.startsWith('Neon Hub')),
     stableLatest: stableLatest.data,
-    betaLatest: betaLatest.data,
   }
 }
 
 async function readCache(): Promise<ReleaseData | undefined> {
   try {
     const cached = JSON.parse(await readFile(cacheFile, 'utf8')) as Partial<CachedReleaseData>
-    if (cached.version === 1 && Array.isArray(cached.stable) && cached.stableLatest && cached.betaLatest) {
+    if (cached.version === 1 && Array.isArray(cached.stable) && cached.stableLatest) {
       return {
         stable: cached.stable,
         stableLatest: cached.stableLatest,
-        betaLatest: cached.betaLatest,
       }
     }
   }

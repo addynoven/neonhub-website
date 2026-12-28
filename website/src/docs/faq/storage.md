@@ -1,134 +1,29 @@
 ---
 title: Storage
 titleTemplate: Frequently Asked Questions
-description: Understanding Storage Permissions.
+description: Where Neon Hub keeps your files.
 ---
 
 # Storage location
 
-Mihon manages several things within a selected storage location, including automatic backups, chapter downloads, and the Local source.
+Neon Hub keeps backups, downloads, your own files and player configuration in one folder that you choose.
 
 ::: tip Selecting a storage location
-Keep the following in mind when setting up your Storage location:
-* Create a "Mihon" folder at the top-level of your storage (ex. `/Internal Storage/Mihon/`).
-* Do not use your device's system folders (such as "**Documents**" or "**Downloads**"), they are restricted by Android and will cause issues when Mihon tries to access them.
-* When selecting your storage location during the setup process, give access to the "Mihon" folder, not the folders within.
+* Create a dedicated folder, such as `NeonHub`. The setup screen can create it for you.
+* Do not use system folders such as **Downloads** or the root of your storage; Android restricts them.
 :::
 
-The following illustrates the folder structure:
+```text
+your folder/
+├── autobackup/    automatic backups
+├── downloads/     downloaded chapters and episodes
+├── local/         your own manga
+├── localnovels/   your own novels
+├── localanime/    your own videos
+└── mpv-config/    video player fonts, scripts and shaders
+```
 
-:::info Example
-<div class="tree">
-  <ul>
-    <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-    <span class="folder root">[your selected storage location]</span>
-    <li>
-      <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-      <span class="folder main">autobackup</span>
-      <ul>
-        <li>
-          <img src="/img/mihon-64px.png" alt="File" class="tree-icon icon-mihon">
-          <span class="file jpg">app.mihon_yyyy-mm-dd_hh-mm<span class="file-extension">.tachibk</span></span>
-        </li>
-        <li>
-          <img src="/img/mihon-64px.png" alt="File" class="tree-icon icon-mihon">
-          <span>...</span>
-        </li>
-      </ul>
-    </li>
-    <li>
-      <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-      <span class="folder main">downloads</span>
-      <ul>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder dynamic">Source name (LANG)</span>
-            <ul>
-              <li>
-                <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-                <span class="folder dynamic">Series title</span>
-                <ul>
-                  <li>
-                    <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-                    <span class="file cbz">Chapter01<span class="file-extension">.cbz</span></span>
-                  </li>
-                  <li>
-                    <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-                    <span class="file cbz">...</span>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-                <span class="folder dynamic">Other series title</span>
-                <ul>
-                  <li>
-                    <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-                    <span class="file cbz">Chapter01<span class="file-extension">.cbz</span></span>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-        </li>
-      </ul>
-    </li>
-    <li>
-      <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-      <span class="folder main">local</span>
-      <ul>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder dynamic">Series title</span>
-          <ul>
-            <li>
-              <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-              <span class="file cbz">Chapter01<span class="file-extension">.cbz</span></span>
-            </li>
-            <li>
-              <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-              <span class="file cbz">...</span>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder dynamic">Other series title</span>
-          <ul>
-            <li>
-              <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-cbz">
-              <span class="file cbz">Chapter01<span class="file-extension">.cbz</span></span>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</div>
-:::
+You can change it under <nav to="data-and-storage">.
+If you move files outside the app, run **Reindex downloads** under <nav to="advanced">.
 
-Backup file name prefixes are unique for the app to avoid potential collisions between forks.
-
-## Migrating from Tachiyomi v0.14.x or earlier
-
-If you were using the default locations before, then simply select the existing `Tachiyomi` folder.
-
-::: warning
-If you have an existing `downloads` folder, you should be selecting its parent folder (if applicable; avoid choosing the root of your storage) or you should move your downloads to a new location.
-
-Note the illustrated example above where `downloads` is a folder _within_ the location being set, and the individual source folders are _within_ that `downloads` folder.
-:::
-
-If you need to change your storage location or have moved files around from outside the app, you may need to force the app to recheck for the files by going to <nav to="advanced"> then **Reindex downloads**.
-
-## Scoped Storage
-
-Since Android 11, most apps are enforced to use [Scoped Storage](https://developer.android.com/about/versions/11/privacy/storage) for better security for users so that apps cannot read everything on the device.
-
-**Scoped Storage**'s introduction affects various storage-related functions in **Mihon**.
-These functions may become slower due to **Scoped Storage**'s inherent latency, as discussed in detail [here on Scoped Storage](https://www.xda-developers.com/android-q-storage-access-framework-scoped-storage/).
-
-This can impact tasks like deleting chapters, library loading times, accessing local files like downloads or the local source, and more. As always, using internal storage is recommended over SD cards if latency is of concern.
-
-<style scoped>
-  @import "../../.vitepress/theme/styles/tree.styl"
-</style>
+Internal storage is faster than an SD card.

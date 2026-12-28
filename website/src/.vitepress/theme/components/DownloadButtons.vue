@@ -1,35 +1,32 @@
 <script setup lang="ts">
-/// <reference types="@types/gtag.js" />
-
 import type { Component } from 'vue'
 import {
   IconAlertOutline,
   IconAndroid,
-  IconBird,
   IconCalendarOutline,
-  IconFlaskOutline,
+  IconCellphone,
   IconTagOutline,
 } from '@iconify-prerendered/vue-mdi'
+import { withBase } from 'vitepress'
 import { computed, onMounted, ref } from 'vue'
-import { data as release } from '../data/release.data'
+import { useLatestRelease } from '../composables/useLatestRelease'
 import ReleaseDate from './ReleaseDate.vue'
 
-type ReleaseId = 'beta' | 'foss' | 'nightly' | 'stable'
-type ReleaseDateType = 'beta' | 'stable'
-type ButtonTone = 'primary' | 'secondary' | 'tertiary'
+type ReleaseId = 'stable' | 'universal'
+type ButtonTone = 'primary' | 'tertiary'
 
 interface DownloadCard {
   id: ReleaseId
   asset?: { browser_download_url: string, name: string }
   buttonTone: ButtonTone
-  dateType?: ReleaseDateType
+  showDetails?: boolean
   description: string
   icon?: Component
   isPrimary?: boolean
   note?: string
   tagName: string
   title: string
-  useMihonLogo?: boolean
+  useAppLogo?: boolean
 }
 
 const props = withDefaults(defineProps<{
@@ -38,57 +35,36 @@ const props = withDefaults(defineProps<{
   group: 'all',
 })
 
-const downloadInformation = computed(() => ({
-  // The preview-release feed is Nightly until Beta has its own endpoint.
-  nightly: {
-    tagName: release.beta.tag_name ?? 'r0000',
-    asset: (release.beta.assets ?? [])
-      .find(asset => /^mihon-r\d{4,}.apk/.test(asset.name)),
-  },
-  foss: {
-    tagName: release.stable.tag_name ?? 'v0.00.0',
-    asset: (release.stable.assets ?? [])
-      .find(asset => /^mihon-v\d+\.\d+\.\d+-foss\.apk/.test(asset.name)),
-  },
-  stable: {
-    tagName: release.stable.tag_name ?? 'v0.00.0',
-    asset: (release.stable.assets ?? [])
-      .find(asset => /^mihon-v\d+\.\d+\.\d+.apk/.test(asset.name)),
-  },
-}))
+const release = useLatestRelease()
+
+function findApk(abi: string) {
+  return release.value.assets?.find(asset => asset.name === `app-${abi}-release.apk`)
+}
 
 const downloadCards = computed<DownloadCard[]>(() => [
   {
     id: 'stable',
-    ...downloadInformation.value.stable,
+    asset: findApk('arm64-v8a'),
+    tagName: release.value.tag_name,
     buttonTone: 'primary',
-    dateType: 'stable',
-    description: 'Recommended for most users',
+    showDetails: true,
+    description: 'arm64 build, right for almost every phone',
     isPrimary: true,
     note: 'Requires Android 8.0 or higher.',
-    title: 'Stable',
-    useMihonLogo: true,
-  },
-  // Add the future Beta card here. Its isPrimary flag will place it beside Stable.
-  {
-    id: 'nightly',
-    ...downloadInformation.value.nightly,
-    buttonTone: 'secondary',
-    dateType: 'beta',
-    description: 'May contain unfinished features or stability issues',
-    icon: IconFlaskOutline,
-    title: 'Nightly',
+    title: 'arm64',
+    useAppLogo: true,
   },
   {
-    id: 'foss',
-    ...downloadInformation.value.foss,
+    id: 'universal',
+    asset: findApk('universal'),
+    tagName: release.value.tag_name,
     buttonTone: 'tertiary',
-    dateType: 'stable',
-    description: 'A fully FOSS-compliant build, compiled from GitHub source code.',
-    icon: IconBird,
-    title: 'FOSS',
+    showDetails: true,
+    description: 'Fits every device, but is a much bigger download.',
+    icon: IconCellphone,
+    title: 'Universal',
   },
-].filter(card => card.asset))
+].filter(card => card.asset) as DownloadCard[])
 
 const visibleDownloadCards = computed(() => downloadCards.value.filter((card) => {
   if (props.group === 'primary')
@@ -108,19 +84,6 @@ onMounted(() => {
 
   isAndroid.value = !!navigator.userAgent.match(/android/i)
 })
-
-function handleAnalytics(type: ReleaseId) {
-  const label = type[0].toUpperCase() + type.slice(1)
-  const version = type === 'stable' || type === 'foss'
-    ? release.stable.tag_name
-    : release.beta.tag_name
-
-  window.gtag?.('event', 'Download', {
-    event_category: 'App',
-    event_label: label,
-    version,
-  })
-}
 </script>
 
 <template>
@@ -130,14 +93,14 @@ function handleAnalytics(type: ReleaseId) {
         Unsupported operating system
       </p>
       <p>
-        <strong>Mihon</strong> is only available on Android. Any non-Android app named <strong>Mihon</strong> is unaffiliated with this project.
+        <strong>Neon Hub</strong> is only available on Android. Download the file here and open it on your Android device.
       </p>
       <p>
-        Read the <a href="/docs/faq/general">General FAQ</a> for more information.
+        Read the <a :href="withBase('/docs/faq/general')">General FAQ</a> for more information.
       </p>
     </div>
-    <section class="release-selector" aria-label="Choose your release">
-      <div class="release-cards" :class="{ 'has-beta': visibleDownloadCards.some(card => card.id === 'beta') }">
+    <section class="release-selector" aria-label="Choose your download">
+      <div class="release-cards">
         <article
           v-for="card in visibleDownloadCards"
           :key="card.id"
@@ -146,7 +109,7 @@ function handleAnalytics(type: ReleaseId) {
         >
           <div class="release-card-header">
             <span class="release-icon" aria-hidden="true">
-              <span v-if="card.useMihonLogo" class="mihon-logo" />
+              <span v-if="card.useAppLogo" class="app-logo" :style="{ '--app-logo': `url('${withBase('/img/neonhub.svg')}')` }" />
               <component :is="card.icon" v-else />
             </span>
             <div>
@@ -154,7 +117,7 @@ function handleAnalytics(type: ReleaseId) {
               <p>{{ card.description }}</p>
             </div>
           </div>
-          <dl v-if="card.dateType" class="release-details">
+          <dl v-if="card.showDetails" class="release-details">
             <div>
               <IconTagOutline aria-hidden="true" />
               <div class="release-detail-copy">
@@ -166,7 +129,7 @@ function handleAnalytics(type: ReleaseId) {
               <IconCalendarOutline aria-hidden="true" />
               <div class="release-detail-copy">
                 <dt>Released:</dt>
-                <dd><ReleaseDate :type="card.dateType" /></dd>
+                <dd><ReleaseDate /></dd>
               </div>
             </div>
           </dl>
@@ -176,10 +139,9 @@ function handleAnalytics(type: ReleaseId) {
               :class="card.buttonTone"
               :download="card.asset?.name"
               :href="card.asset?.browser_download_url"
-              @click="handleAnalytics(card.id)"
             >
               <IconDownload />
-              <span class="text">Mihon {{ card.title }}</span>
+              <span class="text">Neon Hub {{ card.title }}</span>
               <span class="version">{{ card.tagName }}</span>
             </a>
             <span v-if="card.note" class="release-action-note">
@@ -203,14 +165,6 @@ function handleAnalytics(type: ReleaseId) {
   display: grid
   grid-template-columns: 1fr
   gap: 1rem
-
-  &.has-beta {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
-
-    .release-card:not(.is-primary) {
-      grid-column: 1 / -1
-    }
-  }
 }
 
 .release-card {
@@ -229,8 +183,8 @@ function handleAnalytics(type: ReleaseId) {
     gap: 0.75rem 1.5rem
     padding: 1.15rem 1.25rem
     border-color: var(--vp-c-brand-border)
-    background: linear-gradient(135deg, rgba(78, 103, 205, 0.25), rgba(43, 57, 128, 0.18))
-    box-shadow: 0 12px 32px rgba(45, 59, 137, 0.18)
+    background: linear-gradient(135deg, rgba(182, 255, 0, 0.14), rgba(182, 255, 0, 0.04))
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25)
 
     .release-card-header {
       grid-column: 1
@@ -261,8 +215,7 @@ function handleAnalytics(type: ReleaseId) {
     }
   }
 
-  &.nightly,
-  &.foss {
+  &.universal {
     grid-template-columns: minmax(0, 1fr) auto auto
 
     .release-card-header {
@@ -292,11 +245,6 @@ function handleAnalytics(type: ReleaseId) {
       margin: 0
     }
   }
-
-  &.nightly {
-    border-color: #514328
-    background: linear-gradient(135deg, rgba(171, 132, 36, 0.12), rgba(105, 78, 21, 0.08))
-  }
 }
 
 html:not(.dark) {
@@ -307,34 +255,14 @@ html:not(.dark) {
 
     &.is-primary {
       border-color: var(--vp-c-brand-border)
-      background: linear-gradient(135deg, #dce1ff, #eef0ff)
-      box-shadow: 0 8px 24px rgba(88, 101, 190, 0.16)
-    }
-
-    &.nightly {
-      border-color: #d5c9a1
-      background: linear-gradient(135deg, #fff7df, #fffdf6)
+      background: linear-gradient(135deg, #e9fbc0, #f7ffe6)
+      box-shadow: 0 8px 24px rgba(69, 101, 0, 0.14)
     }
   }
 
   .release-card.is-primary .release-icon {
-    color: #34437e
-    background: #bfc9ff
-  }
-
-  .release-card.nightly .release-icon {
-    color: #765d09
-    background: #f4e2a5
-  }
-
-  .release-card.nightly .download-button.secondary {
-    color: #604900
-    background-color: #f5df95
-
-    &:hover {
-      color: #4d3a00
-      background-color: #edcf6d
-    }
+    color: #1c2b00
+    background: #ccf57a
   }
 }
 
@@ -383,20 +311,20 @@ html:not(.dark) {
     font-size: 1.25rem
   }
 
-  .mihon-logo {
+  .app-logo {
     width: 1.4rem
     height: 1.4rem
     background: currentColor
-    mask: url('/img/mihon.svg') center / contain no-repeat
+    mask: var(--app-logo) center / contain no-repeat
   }
 
   .is-primary & {
     width: 4rem
     height: 4rem
-    color: #dce4ff
-    background: rgba(88, 112, 223, 0.35)
+    color: #d6ff7a
+    background: rgba(182, 255, 0, 0.18)
 
-    .mihon-logo {
+    .app-logo {
       width: 2.25rem
       height: 2.25rem
     }
@@ -505,16 +433,6 @@ html:not(.dark) {
     }
   }
 
-  &.secondary {
-    color: #fff1c7
-    background-color: #765d19
-
-    &:hover {
-      color: #fff7de
-      background-color: #8b701e
-    }
-  }
-
   &.tertiary {
     color: var(--vp-button-alt-text)
     background-color: var(--vp-button-alt-bg)
@@ -590,8 +508,7 @@ html:not(.dark) {
 }
 
 @media (max-width 640px) {
-  .release-cards,
-  .release-cards.has-beta {
+  .release-cards {
     grid-template-columns: 1fr
   }
 
@@ -603,8 +520,7 @@ html:not(.dark) {
     padding: 1.15rem
   }
 
-  .release-card.nightly,
-  .release-card.foss {
+  .release-card.universal {
     .release-actions {
       display: block
     }

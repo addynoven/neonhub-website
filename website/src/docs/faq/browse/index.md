@@ -5,12 +5,13 @@ description: Frequently Asked Questions about Browse.
 ---
 
 # Browse
-Frequently Asked Questions about Browse.
 
-## Why can't I see installed sources?
+## Why can't I see my installed sources?
 
-### If the extension language differs from your device's primary language
-Enable the source's language at <nav to="sources">, tap on **Filter**, then turn on the language of the desired source.
+* Check the **Watch**, **Read** or **Novels** switch at the top.
+* The source's language may be hidden. Enable it with the filter button under <nav to="sources">.
+* Adult sources are hidden unless you allow them in <nav to="browse">.
 
-### If it's an NSFW extension
-Navigate to <nav to="browse"> and check the **Show in sources and extensions list** option.
+## Where do sources come from?
+They are made by other people.
+The app has no content of its own.

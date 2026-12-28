@@ -1,6 +1,6 @@
 ---
 title: Changelogs
-description: Changelogs of all Mihon stable releases.
+description: Changelogs of all Neon Hub releases.
 lastUpdated: false
 editLink: false
 prev: false
@@ -13,7 +13,6 @@ import ChangelogsList from "@theme/components/ChangelogsList.vue";
 
 # Changelogs
 
-Changelogs of all Mihon stable releases, which are also available [on GitHub](https://github.com/mihonapp/mihon/releases).<br>
-Nightly releases can be seen [on GitHub](https://github.com/mihonapp/mihon-preview/releases).
+Changelogs of all Neon Hub releases, which are also available [on GitHub](https://github.com/addynoven/NeonHub/releases).
 
 <ChangelogsList />

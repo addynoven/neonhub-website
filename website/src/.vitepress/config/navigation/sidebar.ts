@@ -2,12 +2,8 @@ import type { DefaultTheme } from 'vitepress'
 
 const sidebar: DefaultTheme.SidebarMulti = {
   '/download/': defaultSidebar(),
-  '/extensions/': defaultSidebar(),
   '/docs/': defaultSidebar(),
-  '/forks/': defaultSidebar(),
   '/changelogs/': defaultSidebar(),
-  '/news/': defaultSidebar(),
-  '/sandbox/': defaultSidebar(),
 }
 
 function defaultSidebar(): DefaultTheme.SidebarItem[] {
@@ -21,10 +17,6 @@ function defaultSidebar(): DefaultTheme.SidebarItem[] {
         {
           text: 'Changelogs',
           link: '/changelogs/',
-        },
-        {
-          text: 'Forks',
-          link: '/forks/',
         },
         {
           text: 'Contribute',
@@ -53,7 +45,6 @@ function defaultSidebar(): DefaultTheme.SidebarItem[] {
           link: '/docs/faq/browse/',
           collapsed: true,
           items: [
-            { text: 'Extensions', link: '/docs/faq/browse/extensions' },
             {
               text: 'Local source',
               link: '/docs/faq/browse/local-source',
@@ -123,8 +114,8 @@ function defaultSidebar(): DefaultTheme.SidebarItem[] {
           link: '/docs/guides/reader-settings',
         },
         {
-          text: 'Shizuku',
-          link: '/docs/guides/shizuku',
+          text: 'Custom player buttons',
+          link: '/docs/guides/player-settings/custom-buttons',
         },
       ],
     },

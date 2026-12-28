@@ -1,22 +1,27 @@
 <script setup lang="ts">
-import type { AppRelease } from '../data/release.data'
 import MarkdownIt from 'markdown-it'
-import { computed, toRefs } from 'vue'
-import { data as release } from '../data/release.data'
+import { withBase } from 'vitepress'
+import { computed } from 'vue'
+import { useLatestRelease } from '../composables/useLatestRelease'
+import { data as built } from '../data/release.data'
 import { formatChangelog } from '../utils/formatChangelog'
 import Contributors from './Contributors.vue'
 
 const props = withDefaults(defineProps<{
   hideAssetSelectionTip?: boolean
-  type: keyof AppRelease
 }>(), {
   hideAssetSelectionTip: false,
 })
-const { type } = toRefs(props)
+const release = useLatestRelease()
+
+// A release newer than this build has no page here yet, so link to GitHub.
+const releasePage = computed(() => release.value.tag_name === built.stable.tag_name
+  ? withBase(`/changelogs/${release.value.tag_name}`)
+  : release.value.html_url)
 
 const md = new MarkdownIt({ html: true })
 
-const changelog = computed(() => formatChangelog(md, release[type.value].body, {
+const changelog = computed(() => formatChangelog(md, release.value.body, {
   hideAssetSelectionTip: props.hideAssetSelectionTip,
 }))
 </script>
@@ -25,19 +30,19 @@ const changelog = computed(() => formatChangelog(md, release[type.value].body, {
   <div class="changelog">
     <header>
       <IconNewspaperVariant />
-      <h2>Changelog <span className="version-name">{{ release[type].tag_name }}</span></h2>
+      <h2>Changelog <span className="version-name">{{ release.tag_name }}</span></h2>
     </header>
     <div v-html="changelog" />
     <Contributors
-      :body="release[type].body!"
-      :author="release[type].author.login"
-      :tag="release[type].tag_name"
+      :body="release.body!"
+      :author="release.author.login"
+      :tag="release.tag_name"
     />
   </div>
   <div class="fullChangelog">
     <p>
       View the release page
-      <a :href="`/changelogs/${release[type].tag_name}`">
+      <a :href="releasePage">
         here
       </a>
     </p>

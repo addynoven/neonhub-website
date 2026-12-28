@@ -1,144 +1,41 @@
 ---
 title: Source migration
 titleTemplate: Guides
-description: Migration is the process of moving series between sources without losing progress.
+description: Migration moves series between sources without losing progress.
 ---
 
 # Source migration
-Migration is the process of moving series between sources without losing progress. This is most often used when a source is no longer accessible or another source is more up-to-date.
+Migration moves series from one source to another without losing your progress.
+It is useful when a source stops working or another one is more up to date.
+It works for manga and anime; novels are migrated from the manga (**Read**) list.
 
 ::: warning
-Always make sure to have a backup in case anything unexpected occurs.
+Make a [backup](/docs/guides/backups) first.
 :::
 
 ::: danger
-Downloaded chapter(s) do not transfer with migrations.
-
-Migrations with downloaded chapter(s) may leave the download behind.
-You will need to remove these manually with a file manager.
+Downloaded chapters and episodes do not move to the new source.
 :::
 
 ## Migration guide
 
 ::::tabs
-==Mihon
-### Migrating from Series
-
-1. Tap into the **Series** you would like to migrate.
-1. Go to Overflow and tap Migrate.
-
-    > **Mihon** will do a global search of all the sources you have installed and enabled.
-1. Select the **Source** that you'd like to migrate _to_ by tapping the **Series** thumbnail.
-1. Choose which data you want to transfer over, and you're done.
-
-### Migrating from Source
-
-1. Tap into Browse on the bottom navbar.
-1. Press the Migrate tab at the top next to Extensions.
-1. Select the **Source** that you'd like to migrate _from_.
-1. Tap the **Series** you'd like to migrate _from_ the **Source**.
-
-    > **Mihon** will do a global search of all the sources you have installed and enabled.
-1. Select the **Source** you'd like to migrate _to_ by tapping the **Series** thumbnail.
-1. Choose which data you want to transfer over, and you're done.
-
-==TachiyomiJ2K
-### Migrating multiple Series {#migrating-multiple-series-j2k}
-
-1. Tap **Settings** -> **Sources** -> **Source migration**.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing Overflow -> **Search manually**.
-
-### Migrating a single Series {#migrating-a-single-series-j2k}
-
-1. Tap into a **Series** in your Library.
-1. Tap **Overflow** -> **Migrate**.
-1. Select the **Sources** you'd like to search and migrate _to_ and hit the arrow at the bottom right.
-1. Wait until it is found and select _done_ in the top right and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing Overflow -> **Search manually**
-
-==TachiyomiSY
-### Migrating from Library {#migrating-from-library-sy}
-
-1. Tap into **Library**.
-1. Tap **Overflow** -> **Source migration**.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow labeled Migrate at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing **Overflow** -> **Search manually**.
-
-### Migrating from Source {#migrating-from-source-sy}
-
-1. Tap into Browse on the bottom navbar.
-1. Press the Migrate tab at the top next to Extensions.
-1. Select the **Source** that you'd like to migrate _from_.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow labeled Migrate at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing **Overflow** -> **Search manually**.
-
-==TachiyomiAZ
-### Instructions {instructions-az}
-
-1. Tap into **Library**.
-1. Tap **Overflow** -> **Source migration**.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing **Overflow** -> **Search manually**.
-
-==Yokai
-### Migrating multiple Series {#migrating-multiple-series-yokai}
-
-1. Tap **Settings** -> **Sources** -> **Source migration**.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing Overflow -> **Search manually**.
-
-### Migrating a single Series {#migrating-a-single-series-yokai}
-
-1. Tap into a **Series** in your Library.
-1. Tap **Overflow** -> **Migrate**.
-1. Select the **Sources** you'd like to search and migrate _to_ and hit the arrow at the bottom right.
-1. Wait until it is found and select _done_ in the top right and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing Overflow -> **Search manually**
-
-==Komikku
-### Migrating from Library {#migrating-from-library-komikku}
-
-1. Tap into **Library**.
-1. Tap **Overflow** -> **Source migration**.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow labeled Migrate at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing **Overflow** -> **Search manually**.
-
-### Migrating from Source {#migrating-from-source-komikku}
-
-1. Tap into Browse on the bottom navbar.
-1. Press the Migrate tab at the top next to Extensions.
-1. Select the **Source** that you'd like to migrate _from_.
-1. Select the **Source** you'd like to migrate _from_ and select **All**.
-1. Select the **Sources** that you'd like to migrate _to_ and search by and tap the arrow labeled Migrate at the bottom right.
-1. Choose which data you want to transfer over.
-1. Wait until all your **Series** is found and hit the done at the top and you're done.
-
-    > If a series is not found, or is wrong you can manually search it by pressing **Overflow** -> **Search manually**.
+== From a series
+1. Open the series.
+1. Open the overflow menu and tap **Migrate**.
+1. Pick the matching entry from the new source.
+1. Select the data to include, then tap **Migrate** (or **Copy** to keep the old entry too).
+== From a source
+1. Open <nav to="migrate">.
+1. Use the switch to pick **Watch** or **Read**.
+1. Select the source you want to move _from_.
+1. Select the series, choose the target sources and start the search.
+1. Check the matches, then migrate.
+== From the library
+1. In your library, long press a series to start selecting.
+1. Select the series you want to move.
+1. Tap the migrate action.
+1. Choose the target sources, check the matches, then migrate.
 ::::
+
+You can choose to carry over chapters or episodes (read state), categories, custom cover and notes, and to delete the old downloads.

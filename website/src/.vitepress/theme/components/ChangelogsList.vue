@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import MarkdownIt from 'markdown-it'
+import { withBase } from 'vitepress'
 import { data as changelogs } from '../data/changelogs.data'
 import { formatChangelog } from '../utils/formatChangelog'
 import Contributors from './Contributors.vue'
@@ -8,11 +9,7 @@ import LocalizedDate from './LocalizedDate.vue'
 const md = new MarkdownIt({ html: true })
 
 function renderMarkdown(string: string | null | undefined) {
-  const pre = (string ?? '').replace(
-    'Check out the [past release notes](https://github.com/mihonapp/mihon/releases) if you’re upgrading from an earlier version. ',
-    '',
-  )
-  return formatChangelog(md, pre, {
+  return formatChangelog(md, string, {
     hideAssetSelectionTip: true,
     stripChecksums: true,
   })
@@ -26,7 +23,7 @@ function renderMarkdown(string: string | null | undefined) {
   >
     <h2 :id="index === 0 ? 'latest' : release.tag_name">
       <a
-        :href="`/changelogs/${release.tag_name}`"
+        :href="withBase(`/changelogs/${release.tag_name}`)"
       >
         {{ release.tag_name.substring(1) }}
       </a>

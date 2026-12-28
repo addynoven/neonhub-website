@@ -1,6 +1,6 @@
 ---
 title: Latest Changelog
-description: Changelog of the latest version of Mihon.
+description: Changelog of the latest version of Neon Hub.
 outline: false
 lastUpdated: false
 editLink: false
@@ -8,31 +8,29 @@ editLink: false
 
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { useRouter } from 'vitepress'
+import { useRouter, withBase } from 'vitepress'
 import { Octokit } from '@octokit/rest'
+import { data as built } from '../.vitepress/theme/data/release.data'
 
 const router = useRouter()
 
 onMounted(async () => {
   try {
     const octokit = new Octokit()
-    const { data } = await octokit.repos.listReleases({
-      owner: 'mihonapp',
-      repo: 'mihon',
-      per_page: 1,
+    const { data } = await octokit.repos.getLatestRelease({
+      owner: 'addynoven',
+      repo: 'NeonHub',
     })
 
-    if (data && data.length > 0 && data[0].tag_name) {
-      const latestTag = data[0].tag_name
-      router.go(`/changelogs/${latestTag}`)
-    } else {
-      // Fallback to changelogs index if no releases found
-      router.go('/changelogs')
-    }
+    // A release newer than the last site build has no page here yet.
+    if (built.stable.tag_name === data.tag_name)
+      router.go(withBase(`/changelogs/${data.tag_name}`))
+    else
+      window.location.replace(data.html_url)
   } catch (error) {
     console.error('Failed to fetch latest release:', error)
     // Fallback to changelogs index on error
-    router.go('/changelogs')
+    router.go(withBase('/changelogs/'))
   }
 })
 </script>

@@ -6,9 +6,10 @@ import VPNavScreenMenuGroup from 'vitepress/dist/client/theme-default/components
 import VPNavScreenMenuLink from 'vitepress/dist/client/theme-default/components/VPNavScreenMenuLink.vue'
 import { computed, onMounted, ref } from 'vue'
 
-import { data as release } from '../data/release.data'
+import { useLatestRelease } from '../composables/useLatestRelease'
 
 const { theme } = useData<DefaultTheme.Config>()
+const release = useLatestRelease()
 
 // Used to avoid hydration issues.
 const replace = ref(false)
@@ -29,7 +30,7 @@ const nav = computed(() => {
     if (!item.text.includes('{app_version}'))
       return item
 
-    const appVersion = release.stable.tag_name.substring(1)
+    const appVersion = release.value.tag_name.substring(1)
 
     return {
       ...item,

@@ -6,19 +6,39 @@
  * Colors
  * -------------------------------------------------------------------------- */
 
-// Assign theme color
-$themeColor = #818cf8
+// Neon Hub colours: the mascot's lime, darkened in light mode so it stays readable
+$themeColor = #456500
+$neon = #b6ff00
 
 :root {
   --vp-c-brand: $themeColor
+  --vp-c-brand-1: $themeColor
+  --vp-c-brand-2: #567d00
+  --vp-c-brand-3: $themeColor
+  --vp-c-brand-soft: alpha($neon, 0.2)
   --vp-c-brand-light: tint($themeColor, 20%)
   --vp-c-brand-lighter: tint($themeColor, 40%)
   --vp-c-brand-lightest: tint($themeColor, 60%)
   --vp-c-brand-dark: shade($themeColor, 25%)
   --vp-c-brand-darker: shade($themeColor, 50%)
   --vp-c-brand-darkest: shade($themeColor, 75%)
-  --vp-c-brand-dimm: alpha($themeColor, 0.08)
+  --vp-c-brand-dimm: alpha($neon, 0.08)
   --vp-c-brand-border: alpha($themeColor, 0.32)
+}
+
+.dark {
+  --vp-c-brand: $neon
+  --vp-c-brand-1: $neon
+  --vp-c-brand-2: #a3e600
+  --vp-c-brand-3: #8fcc00
+  --vp-c-brand-soft: alpha($neon, 0.16)
+  --vp-c-brand-light: tint($neon, 20%)
+  --vp-c-brand-lighter: tint($neon, 40%)
+  --vp-c-brand-lightest: tint($neon, 60%)
+  --vp-c-brand-dark: shade($neon, 25%)
+  --vp-c-brand-darker: shade($neon, 50%)
+  --vp-c-brand-darkest: shade($neon, 75%)
+  --vp-c-brand-border: alpha($neon, 0.32)
 }
 
 // Rounded corners for content images inserted via HTML (our converted images)
@@ -66,7 +86,15 @@ html:not(.dark) {
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-button-brand-bg: var(--vp-c-brand-darker)
+  --vp-button-brand-bg: #b6ff00
+  --vp-button-brand-text: #101014
+  --vp-button-brand-border: transparent
+  --vp-button-brand-hover-bg: #a3e600
+  --vp-button-brand-hover-text: #101014
+  --vp-button-brand-hover-border: transparent
+  --vp-button-brand-active-bg: #8fcc00
+  --vp-button-brand-active-text: #101014
+  --vp-button-brand-active-border: transparent
 }
 
 /**
@@ -123,14 +151,6 @@ html:not(.dark) {
   &--content {
     padding: 2rem !important
   }
-}
-
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
-
-.DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand) !important
 }
 
 .VPImage.image-src {
@@ -267,33 +287,4 @@ body {
 
 .VPMenu .CustomSwitchAppearance {
   margin-right: -8px
-}
-
-/**
- * Component: Forks page
- */
-
-.forks .VPFeatures {
-  padding: 2rem 0 !important
-
-  .VPLink:hover {
-    text-decoration: none
-  }
-
-  .title {
-    line-height: 24px
-    font-size: 16px
-    font-weight: 600
-    margin: 0
-    border-top: none
-    padding-top: 0
-    letter-spacing: 0
-    color: var(--vp-c-text-1)
-  }
-}
-
-@media (min-width 640px) {
-  .forks .item.grid-4 {
-    width: 50% !important
-  }
 }

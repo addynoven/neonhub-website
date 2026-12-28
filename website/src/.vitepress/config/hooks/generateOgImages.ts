@@ -42,6 +42,9 @@ async function generateOgImages(config: SiteConfig) {
     },
   ]
 
+  const icon = await readFile(resolve(__dirname, '../../../public/img/logo.png'))
+  const logo = `data:image/png;base64,${icon.toString('base64')}`
+
   const filteredPages = pages.filter(p =>
     p.frontmatter.image === undefined
     && !p.url.startsWith('/changelogs/'),
@@ -53,6 +56,7 @@ async function generateOgImages(config: SiteConfig) {
       template,
       outDir: config.outDir,
       fonts,
+      logo,
     })
   }
 
@@ -114,7 +118,7 @@ async function generateOgImages(config: SiteConfig) {
       url: `/changelogs/${r.tag_name}`,
       frontmatter: {
         // Prefer release name; fallback to tag
-        title: r.name || `Mihon ${r.tag_name.substring(1)}`,
+        title: r.name || `Neon Hub ${r.tag_name.substring(1)}`,
         description: extractChangelogSnippet(r.body),
       } as any,
     }
@@ -124,7 +128,7 @@ async function generateOgImages(config: SiteConfig) {
       template,
       outDir: config.outDir,
       fonts,
-      discordPreview: false,
+      logo,
     })
   }
 }
@@ -136,7 +140,7 @@ interface GenerateImagesOptions {
   template: string
   outDir: string
   fonts: SatoriOptions['fonts']
-  discordPreview?: boolean
+  logo: string
 }
 
 function getDir(url: string) {
@@ -144,15 +148,13 @@ function getDir(url: string) {
     return 'FAQ'
   else if (url.startsWith('/docs/guides/'))
     return 'Guide'
-  else if (url.startsWith('/news/') && url !== '/news/')
-    return 'News'
   else if (url.startsWith('/changelogs/'))
     return 'Changelog'
 
   return undefined
 }
 
-async function generateImage({ page, template, outDir, fonts, discordPreview = true }: GenerateImagesOptions) {
+async function generateImage({ page, template, outDir, fonts, logo }: GenerateImagesOptions) {
   const { frontmatter, url } = page
 
   const options: SatoriOptions = {
@@ -169,6 +171,7 @@ async function generateImage({ page, template, outDir, fonts, discordPreview = t
                   ? frontmatter.hero.tagline ?? frontmatter.description
                   : frontmatter.description,
       dir: getDir(url),
+      logo,
     },
   }
 
@@ -186,16 +189,4 @@ async function generateImage({ page, template, outDir, fonts, discordPreview = t
 
   await mkdir(outputFolder, { recursive: true })
   await writeFile(outputFile, render.asPng())
-
-  if (discordPreview) {
-    const discordSvg = await satoriVue({ ...options, height: 675 }, template)
-    const discordRender = await renderAsync(discordSvg, {
-      fitTo: {
-        mode: 'width',
-        value: 385,
-      },
-    })
-
-    await writeFile(resolve(outputFolder, 'og-discord.png'), discordRender.asPng())
-  }
 }

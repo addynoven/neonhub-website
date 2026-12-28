@@ -1,161 +1,84 @@
 ---
 title: Local source
 titleTemplate: Guides
-description: For users who would like to download and organize their own media.
+description: Read your own manga and novels, and watch your own videos.
 ---
 
 # Local source
 
-If you like to download and organize your media, then you want to know how to manage your own series in Mihon.
+Neon Hub can read and play files that are already on your device.
 
-::: warning
-This page explores some advanced features.
+## Where to put files
+
+Your [storage location](/docs/faq/storage) has one folder for each kind:
+
+| Folder | For | Shown in |
+| --- | --- | --- |
+| `local` | Manga and comics | **Read** -> Local source |
+| `localnovels` | Novels | **Novels** -> Local novels |
+| `localanime` | Anime and other video | **Watch** -> Local source |
+
+Open them under <nav to="sources"> and use the switch at the top.
+
+## Manga {#manga}
+
+Each series is a folder inside `local`, and each chapter is a folder of images or an archive inside it.
+
+```text
+local/
+└── Series title/
+    ├── cover.jpg
+    ├── Chapter 1/
+    │   ├── 001.jpg
+    │   └── 002.jpg
+    └── Chapter 2.cbz
+```
+
+Supported archives are `zip`, `cbz`, `rar`, `cbr`, `7z`, `cb7`, `tar` and `cbt`.
+`epub` files can also be used.
+A folder or archive is one chapter.
+Folders inside an archive are ignored.
+
+::: tip
+Add a file named `.nomedia` to the folder so the images do not show up in your gallery.
 :::
 
-## Creating local series
+## Novels {#novels}
 
-1. In the location you specified as your storage location (e.g., `/Mihon/`), there should be a `local` folder. Place correctly structured series inside that (e.g. `/Mihon/local/`).
+Put `epub` or `txt` files in `localnovels`, or use the **Add book** button in Local novels to pick a file from your device.
 
-    > If adding series in folders it is recommended to add a file named `.nomedia` to the local folder so images do not show up in the gallery.
+```text
+localnovels/
+├── A single book.epub
+└── A series/
+    ├── cover.jpg
+    ├── Volume 1.epub
+    └── Volume 2.txt
+```
 
-1. You should now be able to access the series in <nav to="sources"> under **Local source**.
+A book on its own is one entry.
+A folder is one entry made of all the books inside it, in name order.
+An `epub` is split into its chapters.
 
-If you add more chapters then you'll have to manually refresh the chapter list (by pulling down the list).
+## Anime {#anime}
 
-Supported chapter formats are folders with pictures inside (such as `.jpg`, `.png`, etc) or archive files (`ZIP`/`CBZ`, `RAR`/`CBR`, and `EPUB`).
-But expect better performance with directories and `ZIP`/`CBZ`.
+Each series is a folder inside `localanime`, with one video file per episode.
 
-Note that a single folder or archive file is treated as a single chapter. For example, Mihon will not automatically split an `EPUB` file containing multiple chapters into separate chapters within the app.
+```text
+localanime/
+└── Series title/
+    ├── cover.jpg
+    ├── Episode 1.mkv
+    └── Episode 2.mp4
+```
 
-### Folder structure
+Supported files include `mkv`, `mp4`, `webm`, `avi`, `mov`, `flv` and `wmv`.
 
-Mihon requires a specific folder structure for local series to be correctly processed.
-Local series will be read from the `local` folder.
-Each series must have a `Series` folder and a `Chapter` folder.
-Images will then go into the chapter folder.
-See below for more information on archive files.
-You can refer to the following example:
+* A series can have season folders, each holding its own episodes.
+* The cover can be named `cover`, `poster`, `folder` or `thumb`; a background image can be named `background`, `fanart`, `backdrop` or `banner`.
+* If there is no cover, the app takes a frame from a video.
 
-:::info Example
-<div class="tree">
-  <ul>
-    <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-    <span class="folder root">[your storage location]/local</span>
-    <li>
-      <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-      <span class="folder main">[the series title]</span>
-      <ul>
-        <li>
-          <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-          <span class="file jpg">cover<span class="file-extension">.jpg</span></span>
-        </li>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder">chapter_1</span>
-          <ul>
-            <li><span class="file">image_1<span class="file-extension">.ext</span></span></li>
-            <li><span class="file">image_n<span class="file-extension">.ext</span></span></li>
-          </ul>
-        </li>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder">chapter_2</span>
-          <ul>
-            <li><span class="file">image_1<span class="file-extension">.ext</span></span></li>
-            <li><span class="file">image_n<span class="file-extension">.ext</span></span></li>
-          </ul>
-        </li>
-        <li>
-          <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-          <span class="folder">chapter_n</span>
-          <ul>
-            <li><span class="file">image_1<span class="file-extension">.ext</span></span></li>
-            <li><span class="file">image_n<span class="file-extension">.ext</span></span></li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</div>
-:::
+## More
 
-Mihon will see three chapters in a single series.
-The path to the folder with images must contain both the series title and the chapter name (as seen above).
-
-Note that this is the same folder structure used by downloads of non-local sources.
-However, the filename format is not required to be the same; for example, Mihon adds a disambiguating hash based on the chapter URL when downloading chapters, but you do not need to do this.
-
-### Archive files
-
-Archive files such as `ZIP`/`CBZ` are supported but the folder structure inside is not.
-Any folders inside the archive file are ignored.
-You must place the archive inside the `Series` folder where the name will become the `Chapter` title.
-All images inside the archive regardless of folder structure will become pages for that chapter.
-
-#### Example {#example-archives}
-
-:::tabs
-== .ZIP
-<div class="tree">
-  <ul>
-    <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-    <span class="folder root">[your storage location]]/local</span>
-    <li>
-      <img src="/img/folder.svg" alt="Folder" class="tree-icon icon-folder">
-      <span class="folder main">[the series title]</span>
-      <ul>
-        <li>
-          <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-          <span class="file jpg">cover<span class="file-extension">.jpg</span></span>
-        </li>
-        <li>
-          <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-zip">
-          <span class="file zip">chapter_1<span class="file-extension">.zip</span></span>
-          <ul>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_1<span class="file-extension">.jpg</span></span>
-            </li>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_n<span class="file-extension">.jpg</span></span>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-zip">
-          <span class="file zip">chapter_2<span class="file-extension">.zip</span></span>
-          <ul>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_1<span class="file-extension">.jpg</span></span>
-            </li>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_n<span class="file-extension">.jpg</span></span>
-            </li>
-          </ul>
-        </li>
-        <li>
-          <img src="/img/zip.svg" alt="Compressed File" class="tree-icon icon-zip">
-          <span class="file zip">chapter_n<span class="file-extension">.zip</span></span>
-          <ul>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_1<span class="file-extension">.jpg</span></span>
-            </li>
-            <li>
-              <img src="/img/jpeg.svg" alt="File" class="tree-icon icon-jpeg">
-              <span class="file jpg">image_n<span class="file-extension">.jpg</span></span>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-  </ul>
-</div>
-:::
-
-<style scoped>
-  @import "../../../.vitepress/theme/styles/tree.styl"
-</style>
+To add descriptions, authors and genres, see [advanced editing](/docs/guides/local-source/advanced).
+If you add files later, pull down on the series page to refresh it.

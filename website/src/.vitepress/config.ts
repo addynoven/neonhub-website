@@ -4,16 +4,13 @@ import ElementPlus from 'unplugin-element-plus/vite'
 import { defineConfig, loadEnv } from 'vitepress'
 
 // Theme related config
+import { base } from './config/base'
 import headConfig from './config/headConfig'
 
 // Enhanced meta generation
-import generateFeed from './config/hooks/generateFeed'
-
 import generateMeta from './config/hooks/generateMeta'
 
-// Provides how to generate Meta head tags
-
-// Allows generation of RSS feed
+// Allows generation of social preview images
 import generateOgImages from './config/hooks/generateOgImages'
 
 import markdownConfig from './config/markdownConfig'
@@ -23,20 +20,21 @@ import { getStableRelease } from './config/releaseData'
 // For use with loading Markdown plugins
 import themeConfig from './config/themeConfig'
 
-const title = 'Mihon'
-const description = 'Discover and read manga, webtoons, comics, and more – easier than ever on your Android device.'
+const title = 'Neon Hub'
+const description = 'Manga, novels and anime in one Android app.'
 
 const env = loadEnv('', process.cwd())
-const hostname: string = env.VITE_HOSTNAME || 'http://localhost:4173'
+const hostname: string = env.VITE_HOSTNAME || 'https://addynoven.github.io/NeonHub'
 
 export default defineConfig({
+  base,
   outDir: '../dist',
   lastUpdated: true,
   cleanUrls: true,
   title,
   description,
   sitemap: {
-    hostname,
+    hostname: `${hostname}/`,
   },
   head: headConfig,
   markdown: markdownConfig,
@@ -58,8 +56,8 @@ export default defineConfig({
 
         const versionLabel = tag
         const desc = prettyDate
-          ? `Changelog for Mihon ${versionLabel}, released on ${prettyDate}`
-          : `Changelog for Mihon ${versionLabel}`
+          ? `Changelog for Neon Hub ${versionLabel}, released on ${prettyDate}`
+          : `Changelog for Neon Hub ${versionLabel}`
 
         pageData.frontmatter.description = pageData.frontmatter.description || desc
         pageData.title = pageData.frontmatter.title
@@ -70,8 +68,7 @@ export default defineConfig({
   },
   transformHead: async context => generateMeta(context, hostname),
   buildEnd: async (context) => {
-    generateFeed(context, hostname)
-    generateOgImages(context)
+    await generateOgImages(context)
   },
   vite: {
     resolve: {
