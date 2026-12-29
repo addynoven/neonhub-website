@@ -23,7 +23,7 @@ The other buttons are in the player's button list.
 
 ## Script helpers
 
-The app provides an `aniyomi` table (the name comes from the project Neon Hub is built on), alongside the normal mpv `mp` functions.
+The app provides an `aniyomi` table (the name comes from the project iKKi is built on), alongside the normal mpv `mp` functions.
 
 | Function | What it does |
 | --- | --- |

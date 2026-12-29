@@ -8,7 +8,8 @@ import { Octokit } from '@octokit/rest'
 const cacheFile = resolve(dirname(fileURLToPath(import.meta.url)), '../../../.cache/github-releases.json')
 const octokit = new Octokit({ auth: process.env.GITHUB_TOKEN })
 const owner = 'addynoven'
-const repo = 'NeonHub'
+const repo = 'ikki'
+const APP_NAMES = ['iKKi', 'Neon Hub']
 
 export type Release = GetResponseDataTypeFromEndpointMethod<typeof octokit.repos.getLatestRelease>
 
@@ -67,8 +68,9 @@ async function fetchReleaseData(): Promise<ReleaseData> {
   ])
 
   return {
-    // Releases from before the app was called Neon Hub are not listed.
-    stable: releases.filter(release => !release.draft && !release.prerelease && release.name?.startsWith('Neon Hub')),
+    // Releases are listed from the first one named after the app: it was Neon Hub up to 1.1.0.
+    // Releases from before that name are not listed.
+    stable: releases.filter(release => !release.draft && !release.prerelease && APP_NAMES.some(name => release.name?.startsWith(name))),
     stableLatest: stableLatest.data,
   }
 }

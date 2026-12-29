@@ -1,6 +1,7 @@
 ---
+image: /img/social.png
 title: Changelogs
-description: Changelogs of all Neon Hub releases.
+description: Changelogs of all iKKi releases.
 lastUpdated: false
 editLink: false
 prev: false
@@ -13,6 +14,6 @@ import ChangelogsList from "@theme/components/ChangelogsList.vue";
 
 # Changelogs
 
-Changelogs of all Neon Hub releases, which are also available [on GitHub](https://github.com/addynoven/NeonHub/releases).
+Changelogs of all iKKi releases, which are also available [on GitHub](https://github.com/addynoven/ikki/releases).
 
 <ChangelogsList />

@@ -1,15 +1,16 @@
 ---
 title: Storage
 titleTemplate: Frequently Asked Questions
-description: Where Neon Hub keeps your files.
+description: Where iKKi keeps your files.
 ---
 
 # Storage location
 
-Neon Hub keeps backups, downloads, your own files and player configuration in one folder that you choose.
+iKKi keeps backups, downloads, your own files and player configuration in one folder that you choose.
 
 ::: tip Selecting a storage location
-* Create a dedicated folder, such as `NeonHub`. The setup screen can create it for you.
+* Create a dedicated folder, such as `iKKi`. The setup screen can create it for you.
+* If you already chose a folder, keep it. You do not need to rename or move it.
 * Do not use system folders such as **Downloads** or the root of your storage; Android restricts them.
 :::
 

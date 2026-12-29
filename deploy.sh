@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Build the site and publish only the built files to the gh-pages branch of addynoven/NeonHub.
+# Build the site and publish only the built files to the gh-pages branch of addynoven/ikki.
 # The push is a single orphan commit from a throwaway repository, so no other branch is touched.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")" && pwd)
-remote=${PAGES_REMOTE:-https://github.com/addynoven/NeonHub.git}
+remote=${PAGES_REMOTE:-https://github.com/addynoven/ikki.git}
 
 export GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)}
 cd "$root/website"

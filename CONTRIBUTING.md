@@ -1,4 +1,4 @@
-# Contributing to the Neon Hub website
+# Contributing to the iKKi website
 
 Please follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 

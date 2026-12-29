@@ -21,7 +21,7 @@ Open the entry, try refreshing it by pulling down, and check the site in WebView
 If the source no longer works, [migrate](/docs/guides/source-migration) the entry.
 
 ### Updates do not run in the background
-Turn off battery optimization for Neon Hub under <nav to="advanced">, and see [Don't kill my app](https://dontkillmyapp.com/) for your phone's brand.
+Turn off battery optimization for iKKi under <nav to="advanced">, and see [Don't kill my app](https://dontkillmyapp.com/) for your phone's brand.
 
 ## WebView
 
@@ -57,7 +57,7 @@ If none of this works, wait or use another source.
 ## Crash logs
 
 Go to <nav to="advanced"> and tap **Share crash logs**.
-Attach the file to your [issue](https://github.com/addynoven/NeonHub/issues).
+Attach the file to your [issue](https://github.com/addynoven/ikki/issues).
 Check it first, as issues are public.
 
 ## Installation problems {#app-or-extension-installation-issues}

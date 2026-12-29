@@ -93,7 +93,7 @@ onMounted(() => {
         Unsupported operating system
       </p>
       <p>
-        <strong>Neon Hub</strong> is only available on Android. Download the file here and open it on your Android device.
+        <strong>iKKi</strong> is only available on Android. Download the file here and open it on your Android device.
       </p>
       <p>
         Read the <a :href="withBase('/docs/faq/general')">General FAQ</a> for more information.
@@ -109,7 +109,7 @@ onMounted(() => {
         >
           <div class="release-card-header">
             <span class="release-icon" aria-hidden="true">
-              <span v-if="card.useAppLogo" class="app-logo" :style="{ '--app-logo': `url('${withBase('/img/neonhub.svg')}')` }" />
+              <span v-if="card.useAppLogo" class="app-logo" :style="{ '--app-logo': `url('${withBase('/img/ikki.svg')}')` }" />
               <component :is="card.icon" v-else />
             </span>
             <div>
@@ -141,7 +141,7 @@ onMounted(() => {
               :href="card.asset?.browser_download_url"
             >
               <IconDownload />
-              <span class="text">Neon Hub {{ card.title }}</span>
+              <span class="text">iKKi {{ card.title }}</span>
               <span class="version">{{ card.tagName }}</span>
             </a>
             <span v-if="card.note" class="release-action-note">

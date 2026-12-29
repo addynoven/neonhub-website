@@ -5,7 +5,7 @@ description: Tracking keeps your progress up to date on online list services.
 ---
 
 # Tracking
-**Neon Hub** can update your reading and watching progress, score, and start and finish dates on tracking services.
+**iKKi** can update your reading and watching progress, score, and start and finish dates on tracking services.
 
 Log in to services under <nav to="tracking">.
 

@@ -19,7 +19,7 @@ const themeConfig: DefaultTheme.Config = {
   socialLinks: [
     {
       icon: 'github',
-      link: 'https://github.com/addynoven/NeonHub',
+      link: 'https://github.com/addynoven/ikki',
       ariaLabel: 'Project GitHub',
     },
   ],

@@ -18,5 +18,5 @@ description: Follow these steps to find out what is wrong.
 
 If only one source is affected, the problem is most likely that site or its extension.
 
-If the app itself misbehaves, search the [issue tracker](https://github.com/addynoven/NeonHub/issues).
+If the app itself misbehaves, search the [issue tracker](https://github.com/addynoven/ikki/issues).
 If it is not there, open a new issue with your app version, phone, Android version, what you did and what happened.

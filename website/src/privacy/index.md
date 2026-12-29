@@ -1,18 +1,18 @@
 ---
 title: Privacy policy
-description: What the Neon Hub app and this website store, and what they send over the network.
+description: What the iKKi app and this website store, and what they send over the network.
 editLink: false
 ---
 
 # Privacy policy
 
-Neon Hub is a free and open source Android app.
-This page describes what the app does with your data, based on its [source code](https://github.com/addynoven/NeonHub).
+iKKi is a free and open source Android app.
+This page describes what the app does with your data, based on its [source code](https://github.com/addynoven/ikki).
 
 ## The short version
 
-- Neon Hub has no accounts of its own and no server that collects your data.
-- Neon Hub adds no analytics, crash reporting or ads of its own. One library it uses, Google Cast, [sends usage data to Google](#libraries-from-other-companies).
+- iKKi has no accounts of its own and no server that collects your data.
+- iKKi adds no analytics, crash reporting or ads of its own. One library it uses, Google Cast, [sends usage data to Google](#libraries-from-other-companies).
 - It does connect to the internet to do its job, and the services it connects to can see your IP address and what you asked them for.
 
 ## What stays on your device
@@ -70,7 +70,7 @@ Extensions and novel plugins are made by other people.
 An extension is code that runs with the app's permissions, so it can reach the network and the data the app can reach.
 Only install ones you trust.
 
-Sources, trackers, sync providers and the other services above have their own privacy policies, and Neon Hub does not control them.
+Sources, trackers, sync providers and the other services above have their own privacy policies, and iKKi does not control them.
 
 ## Permissions
 
@@ -96,5 +96,5 @@ Your light or dark theme choice is saved in your browser.
 ## Changes and contact
 
 This page can change when the app changes; its history is [public](https://github.com/addynoven/neonhub-website/commits/main).
-Questions go to the [issue tracker](https://github.com/addynoven/NeonHub/issues).
+Questions go to the [issue tracker](https://github.com/addynoven/ikki/issues).
 Issues there are public, so do not include personal information.

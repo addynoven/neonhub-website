@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="./.github/assets/logo.png" alt="Neon Hub logo" width="96"/>
+<img src="./.github/assets/logo.png" alt="iKKi logo" width="96"/>
 
-# Neon Hub website
+# iKKi website
 
-<https://addynoven.github.io/NeonHub/>
+<https://addynoven.github.io/ikki/>
 
-The website of [Neon Hub](https://github.com/addynoven/NeonHub): manga, novels and anime in one Android app.
+The website of [iKKi](https://github.com/addynoven/ikki): manga, novels and anime in one Android app.
 
 </div>
 
@@ -26,7 +26,7 @@ pnpm dev
 ./deploy.sh
 ```
 
-It builds the site and force-pushes only the built files to the orphan `gh-pages` branch of `addynoven/NeonHub`, which GitHub Pages serves.
+It builds the site and force-pushes only the built files to the orphan `gh-pages` branch of `addynoven/ikki`, which GitHub Pages serves.
 No GitHub Actions are used.
 The download buttons ask GitHub for the newest release in the visitor's browser, so a new app release needs no rebuild.
 Run the script again to add the release to the changelog pages.
@@ -38,4 +38,4 @@ Based on the [Mihon website](https://github.com/mihonapp/website) by the Mihon O
 ## License
 
 [Mozilla Public License 2.0](./LICENSE).
-Copyright © 2024 The Mihon Open Source Project, and Neon Hub contributors.
+Copyright © 2024 The Mihon Open Source Project, and iKKi contributors.
