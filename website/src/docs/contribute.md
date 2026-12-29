@@ -10,7 +10,7 @@ Find out how to help build the app.
 Know how to code and want to improve something?
 
 - App: [addynoven/ikki](https://github.com/addynoven/ikki) (the main branch is `custom`)
-- Website: [addynoven/neonhub-website](https://github.com/addynoven/neonhub-website)
+- Website: [addynoven/ikki-website](https://github.com/addynoven/ikki-website)
 
 For big changes, please open an [issue](https://github.com/addynoven/ikki/issues) first.
 

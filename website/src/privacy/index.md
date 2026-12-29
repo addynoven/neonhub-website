@@ -95,6 +95,6 @@ Your light or dark theme choice is saved in your browser.
 
 ## Changes and contact
 
-This page can change when the app changes; its history is [public](https://github.com/addynoven/neonhub-website/commits/main).
+This page can change when the app changes; its history is [public](https://github.com/addynoven/ikki-website/commits/main).
 Questions go to the [issue tracker](https://github.com/addynoven/ikki/issues).
 Issues there are public, so do not include personal information.

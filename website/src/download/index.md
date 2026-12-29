@@ -29,8 +29,8 @@ iKKi can check for new releases itself, under <nav to="about"> then **Check for 
 You can also download the newest release here and install it over the old one.
 Your library stays.
 
-Coming from the old **Neon Manga** app? iKKi has a different app ID, so it installs next to the old app.
-Follow [moving from Neon Manga](/docs/guides/getting-started#coming-from-neon-manga).
+Coming from a version before 0.22.18? It had a different app ID, so iKKi installs next to it.
+Follow [moving from a very old version](/docs/guides/getting-started#coming-from-a-very-old-version).
 
 ## Verifying your download
 

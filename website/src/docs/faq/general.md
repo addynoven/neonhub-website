@@ -11,12 +11,8 @@ Frequently Asked Questions
 An Android app that puts manga, novels and anime in one place.
 It is built on [Animetail](https://github.com/Animetailapp/Animetail), [Aniyomi](https://github.com/aniyomiorg/aniyomi) and [Mihon](https://github.com/mihonapp/mihon), with features from other apps of the same family.
 
-## What happened to the old name?
-iKKi was formerly Neon Hub.
-It is the same app under a new name, from version 1.2.0.
-The name stands for reading and watching all in one go, 一気 (*ikki*) in Japanese.
-
-You do not need to reinstall: update as usual, and your library, backups and downloads stay.
+## What does the name mean?
+It stands for reading and watching all in one go, 一気 (*ikki*) in Japanese.
 
 ## Where does the content come from?
 The app has no content of its own.

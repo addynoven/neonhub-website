@@ -25,12 +25,12 @@ const themeConfig: DefaultTheme.Config = {
   ],
 
   footer: {
-    message: `<a href="https://github.com/addynoven/neonhub-website/blob/main/LICENSE" target="_blank">Website under MPL-2.0</a> <span class="divider">|</span> <a href="${base}privacy/">Privacy policy</a>`,
+    message: `<a href="https://github.com/addynoven/ikki-website/blob/main/LICENSE" target="_blank">Website under MPL-2.0</a> <span class="divider">|</span> <a href="${base}privacy/">Privacy policy</a>`,
     copyright: 'Website template by <a href="https://github.com/mihonapp/website" target="_blank">Mihon</a>',
   },
 
   editLink: {
-    pattern: 'https://github.com/addynoven/neonhub-website/edit/main/website/src/:path',
+    pattern: 'https://github.com/addynoven/ikki-website/edit/main/website/src/:path',
     text: 'Help us improve this page',
   },
 

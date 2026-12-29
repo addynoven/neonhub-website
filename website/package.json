@@ -1,5 +1,5 @@
 {
-  "name": "neonhub-website",
+  "name": "ikki-website",
   "type": "module",
   "version": "3.0.0",
   "private": true,
@@ -8,10 +8,10 @@
   "license": "MPL-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/addynoven/neonhub-website.git"
+    "url": "git+https://github.com/addynoven/ikki-website.git"
   },
   "bugs": {
-    "url": "https://github.com/addynoven/neonhub-website/issues"
+    "url": "https://github.com/addynoven/ikki-website/issues"
   },
   "engines": {
     "node": ">=24",

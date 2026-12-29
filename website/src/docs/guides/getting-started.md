@@ -69,9 +69,9 @@ Novels open in a text reader, which can also read aloud using your device's text
 Open an episode to start the player.
 You can change its gestures, subtitles and audio under **Settings** -> **Player**, and add your own [player buttons](/docs/guides/player-settings/custom-buttons).
 
-## Coming from Neon Manga?
+## Coming from a very old version?
 
-iKKi has a different app ID from Neon Manga, so it installs next to that app and does not update it.
+Versions before 0.22.18 had a different app ID. iKKi installs next to such an old app and does not update it.
 
 1. In the old app, go to **Settings** -> **Data and storage** -> **Create backup** and save the file.
 1. Install iKKi.

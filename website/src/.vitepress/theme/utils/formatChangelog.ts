@@ -44,8 +44,8 @@ export function formatChangelog(md: MarkdownIt, body: string | null | undefined,
     .replace(/(?<![\w./-])(?=[0-9a-f]*\d)([0-9a-f]{7,10})\b/gi, '[$1](https://github.com/addynoven/ikki/commit/$1)')
     .replace(/<!-->/g, '')
     // Release notes up to 1.1.0 use the repository's old name.
-    .replace(/https:\/\/github\.com\/addynoven\/(?:ikki|NeonHub)\/releases(?!\/)/, `${import.meta.env.BASE_URL}changelogs/`)
-    .replace(/https:\/\/github\.com\/addynoven\/(?:ikki|NeonHub)\/releases\/tag\/([\w.-]*\w)/g, `${import.meta.env.BASE_URL}changelogs/$1`)
+    .replace(/https:\/\/github\.com\/addynoven\/ikki\/releases(?!\/)/, `${import.meta.env.BASE_URL}changelogs/`)
+    .replace(/https:\/\/github\.com\/addynoven\/ikki\/releases\/tag\/([\w.-]*\w)/g, `${import.meta.env.BASE_URL}changelogs/$1`)
     .trim()
 
   const withCallouts = convertCallouts(md, flavored, options)

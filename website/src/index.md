@@ -5,7 +5,7 @@ layout: home
 hero:
   name: iKKi
   text: All in one go.
-  tagline: One Android app to read manga and novels and watch anime. Formerly Neon Hub.
+  tagline: One Android app to read manga and novels and watch anime.
   image:
     alt: The iKKi monster reading a manga
     src: /img/mascot-reading.svg
