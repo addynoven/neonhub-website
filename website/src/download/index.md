@@ -1,6 +1,6 @@
 ---
 title: Download
-description: Download the latest version of Neon Hub.
+description: Download the latest version of iKKi.
 lastUpdated: false
 editLink: false
 aside: false
@@ -25,16 +25,16 @@ import Changelog from "@theme/components/Changelog.vue";
 
 ## Updating
 
-Neon Hub can check for new releases itself, under <nav to="about"> then **Check for updates**.
+iKKi can check for new releases itself, under <nav to="about"> then **Check for updates**.
 You can also download the newest release here and install it over the old one.
 Your library stays.
 
-Coming from the old **Neon Manga** app? Neon Hub has a new app ID, so it installs next to the old app.
+Coming from the old **Neon Manga** app? iKKi has a different app ID, so it installs next to the old app.
 Follow [moving from Neon Manga](/docs/guides/getting-started#coming-from-neon-manga).
 
 ## Verifying your download
 
-Releases are published on [GitHub](https://github.com/addynoven/NeonHub/releases).
+Releases are published on [GitHub](https://github.com/addynoven/ikki/releases).
 The APK is signed with a certificate whose SHA-256 fingerprint is:
 
 ```text

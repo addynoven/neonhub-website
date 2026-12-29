@@ -6,7 +6,7 @@ description: Read your own manga and novels, and watch your own videos.
 
 # Local source
 
-Neon Hub can read and play files that are already on your device.
+iKKi can read and play files that are already on your device.
 
 ## Where to put files
 

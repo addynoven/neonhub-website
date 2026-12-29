@@ -12,7 +12,7 @@ defineProps<{ title: string, description?: string, dir?: string, logo: string }>
         <div tw="flex items-center">
           <img :src="logo" tw="w-16 h-16">
           <div tw="text-slate-900 ml-2 mt-1 font-semibold">
-            Neon Hub
+            iKKi
           </div>
         </div>
         <div v-if="dir" tw="flex items-center text-slate-600">

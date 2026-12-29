@@ -20,11 +20,11 @@ import { getStableRelease } from './config/releaseData'
 // For use with loading Markdown plugins
 import themeConfig from './config/themeConfig'
 
-const title = 'Neon Hub'
+const title = 'iKKi'
 const description = 'Manga, novels and anime in one Android app.'
 
 const env = loadEnv('', process.cwd())
-const hostname: string = env.VITE_HOSTNAME || 'https://addynoven.github.io/NeonHub'
+const hostname: string = env.VITE_HOSTNAME || 'https://addynoven.github.io/ikki'
 
 export default defineConfig({
   base,
@@ -56,8 +56,8 @@ export default defineConfig({
 
         const versionLabel = tag
         const desc = prettyDate
-          ? `Changelog for Neon Hub ${versionLabel}, released on ${prettyDate}`
-          : `Changelog for Neon Hub ${versionLabel}`
+          ? `Changelog for iKKi ${versionLabel}, released on ${prettyDate}`
+          : `Changelog for iKKi ${versionLabel}`
 
         pageData.frontmatter.description = pageData.frontmatter.description || desc
         pageData.title = pageData.frontmatter.title

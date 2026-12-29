@@ -1,22 +1,22 @@
 ---
 title: Getting started
 titleTemplate: Guides
-description: Essential information to help you get set up with Neon Hub.
+description: Essential information to help you get set up with iKKi.
 ---
 
 # Getting started
 
-Essential information to help you get set up with Neon Hub.
+Essential information to help you get set up with iKKi.
 
 ## Installation guide
 
-### Downloading Neon Hub
+### Downloading iKKi
 
-1. Visit our [download](/download/) page to get the latest version of **Neon Hub**.
+1. Visit our [download](/download/) page to get the latest version of **iKKi**.
 2. After the download is complete, open the `.apk` file.
 3. Proceed with the installation process. Android may ask you to allow installs from your browser.
 
-Neon Hub needs Android 8.0 or newer.
+iKKi needs Android 8.0 or newer.
 
 ### First run
 
@@ -28,9 +28,12 @@ The app walks you through a few steps:
 1. Grant the permissions you want.
 1. Let the app set up suggested sources, or choose to add your own.
 
+The app opens on <nav to="main_home">.
+You can switch Home off under <nav to="appearance">.
+
 ### Sources
 
-Neon Hub comes with no content of its own.
+iKKi comes with no content of its own.
 Content comes from your own files, or from extensions and plugins made by other people.
 You can change or remove them at any time under <nav to="main_browse">.
 
@@ -68,11 +71,11 @@ You can change its gestures, subtitles and audio under **Settings** -> **Player*
 
 ## Coming from Neon Manga?
 
-Neon Hub has a new app ID, so it installs next to the old app and does not update it.
+iKKi has a different app ID from Neon Manga, so it installs next to that app and does not update it.
 
 1. In the old app, go to **Settings** -> **Data and storage** -> **Create backup** and save the file.
-1. Install Neon Hub.
-1. In Neon Hub, restore that backup under <nav to="data-and-storage">.
+1. Install iKKi.
+1. In iKKi, restore that backup under <nav to="data-and-storage">.
 1. Once everything is there, uninstall the old app.
 
 ## Trouble finding a specific series?

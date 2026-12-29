@@ -42,8 +42,11 @@ function generateMeta(context: TransformContext, hostname: string) {
     addMetaTag('twitter:description', pageData.frontmatter.description)
   }
 
-  if (pageData.frontmatter.image) {
-    const imageUrl = `${hostname}/${pageData.frontmatter.image.replace(/^\//, '')}`
+  // The 404 page gets no picture of its own from generateOgImages.
+  const image = pageData.frontmatter.image ?? (pageData.isNotFound ? '/img/social.png' : undefined)
+
+  if (image) {
+    const imageUrl = `${hostname}/${image.replace(/^\//, '')}`
     addPropertyTag('og:image', imageUrl)
     addMetaTag('twitter:image', imageUrl)
   }

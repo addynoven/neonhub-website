@@ -1,6 +1,7 @@
 ---
+image: /img/social.png
 title: Latest Changelog
-description: Changelog of the latest version of Neon Hub.
+description: Changelog of the latest version of iKKi.
 outline: false
 lastUpdated: false
 editLink: false
@@ -19,7 +20,7 @@ onMounted(async () => {
     const octokit = new Octokit()
     const { data } = await octokit.repos.getLatestRelease({
       owner: 'addynoven',
-      repo: 'NeonHub',
+      repo: 'ikki',
     })
 
     // A release newer than the last site build has no page here yet.

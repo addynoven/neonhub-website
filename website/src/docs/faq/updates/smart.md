@@ -1,7 +1,7 @@
 ---
 title: Smart updates
 titleTemplate: Updates - Frequently Asked Questions
-description: Neon Hub limits library updates to entries likely to have something new.
+description: iKKi limits library updates to entries likely to have something new.
 ---
 
 # Smart updates

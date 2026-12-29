@@ -14,7 +14,7 @@ const headConfig: HeadConfig[] = [
   ['link', { rel: 'mask-icon', href: `${base}safari-pinned-tab.svg`, color: '#101014' }],
   ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: `${base}apple-touch-icon.png` }],
   ['meta', { name: 'twitter:card', content: 'summary' }],
-  ['meta', { property: 'og:site_name', content: 'Neon Hub' }],
+  ['meta', { property: 'og:site_name', content: 'iKKi' }],
   ['meta', { property: 'og:description', content: 'Manga, novels and anime in one Android app.' }],
   ['meta', { property: 'og:locale', content: 'en_US' }],
   ['meta', { property: 'og:type', content: 'website' }],

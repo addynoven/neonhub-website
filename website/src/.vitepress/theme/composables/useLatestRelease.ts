@@ -8,7 +8,7 @@ let request: Promise<Release | undefined> | undefined
 
 async function fetchLatest(): Promise<Release | undefined> {
   try {
-    const response = await fetch('https://api.github.com/repos/addynoven/NeonHub/releases/latest')
+    const response = await fetch('https://api.github.com/repos/addynoven/ikki/releases/latest')
     return response.ok ? await response.json() as Release : undefined
   }
   catch {
